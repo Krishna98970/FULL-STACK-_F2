@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title> Register</title>
+    </head>
+    <body>
+        <h1>Register</h1>
+        <form method="POST" action="http://127.0.0.1:5000/register">
+    {{ form.hidden_tag() }}
+
+    {{ form.username.label }}{{ form.username() }}<br><br>
+     
+    {{ form.mobile.label }}{{ form.mobile() }}<br><br>
+    {{ form.email.label }}{{ form.email() }}<br><br>
+    {{ form.password.label }}{{ form.password() }}<br><br>
+    {{ form.submit() }}
+</form>
+
+    </body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+http://127.0.0.1:5000/register

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login / Sign Up</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+        }
+
+        .card {
+            background: white;
+            width: 350px;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a67d8;
+        }
+
+        .switch {
+            text-align: center;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        .switch span {
+            color: #667eea;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <form onsubmit="validation()" action="http://127.0.0.1:5500/front-end/dashbrd.html">
+
+<div class="card">
+    <h2 id="title">Login</h2>
+
+    <input type="text" id="mobile" placeholder="Mobile Number">
+    <input type="password" id="password" placeholder="Password">
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password" style="display:none;">
+
+    <button id="actionBtn">Login</button>
+
+    <div class="switch">
+        <span id="switchText">Don't have an account?</span>
+        <span onclick="toggleForm()"> Sign Up</span>
+    </div>
+</div>
+
+<script>
+    let isLogin = true;
+
+    function toggleForm() {
+        const title = document.getElementById("title");
+        const confirmPassword = document.getElementById("confirmPassword");
+        const actionBtn = document.getElementById("actionBtn");
+        const switchText = document.getElementById("switchText");
+
+        if (isLogin) {
+            title.innerText = "Sign Up";
+            confirmPassword.style.display = "block";
+            actionBtn.innerText = "Sign Up";
+            switchText.innerText = "Already have an account?";
+        } else {
+            title.innerText = "Login";
+            confirmPassword.style.display = "none";
+            actionBtn.innerText = "Login";
+            switchText.innerText = "Don't have an account?";
+        }
+
+        isLogin = !isLogin;
+    }
+</script>
+</form>
+
+</body>
+</html>
